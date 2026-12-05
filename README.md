@@ -1,17 +1,13 @@
-<p align="center">
-  <img src="docs/assets/mcp-title.jpg" alt="KAI MCP — your agent can build here now" width="100%" />
-</p>
-
-# KAI MCP
+# KAI Website Builder MCP
 
 ### Your AI writes it. KAI builds it.
 
 Connect Claude, Cursor, ChatGPT, or any MCP-compatible agent to KAI. Your agent chooses a design architecture, writes the content, and calls KAI to produce a real, hosted website — without KAI running another AI model behind the scenes.
 
 <p align="center">
-  <a href="https://gofile.io/d/8XlnT0tW">
-    <img src="docs/assets/kai-mcp-trailer.gif" alt="Watch the KAI MCP trailer" width="100%" />
-  </a>
+  <video src="https://raw.githubusercontent.com/KeshavCracks/kai-mcp/main/docs/assets/KAI_Trailer_v6.mp4" controls playsinline preload="metadata" width="100%">
+    Your browser cannot play this video. <a href="https://gofile.io/d/8XlnT0tW">Watch the full 53.7-second trailer</a>.
+  </video>
 </p>
 
 <p align="center">
