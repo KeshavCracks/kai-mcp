@@ -5,14 +5,14 @@
 Connect Claude, Cursor, ChatGPT, or any MCP-compatible agent to KAI. Your agent chooses a design architecture, writes the content, and calls KAI to produce a real, hosted website — without KAI running another AI model behind the scenes.
 
 <p align="center">
-  <video src="https://raw.githubusercontent.com/KeshavCracks/kai-mcp/main/docs/assets/KAI_Trailer_v6.mp4" controls playsinline preload="metadata" width="100%">
-    Your browser cannot play this video. <a href="https://gofile.io/d/8XlnT0tW">Watch the full 53.7-second trailer</a>.
-  </video>
+  <a href="https://gofile.io/d/8XlnT0tW">
+    <img src="docs/assets/KAI_Trailer_v6_full.gif" alt="Watch the full 53.7-second KAI Website Builder MCP trailer" width="100%" />
+  </a>
 </p>
 
 <p align="center">
-  <strong><a href="https://gofile.io/d/8XlnT0tW">▶ Watch the full 53.7-second trailer</a></strong><br />
-  <sub>Real KAI interface. Real external-agent tool calls. A real website built through MCP.</sub>
+  <strong><a href="https://gofile.io/d/8XlnT0tW">▶ Watch the full trailer in 1080p with sound</a></strong><br />
+  <sub>The complete 53.7-second film plays above. Click for the 1080p version with the licensed soundtrack.</sub>
 </p>
 
 ## What is open source here?
