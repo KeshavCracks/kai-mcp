@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "kai": {
+      "type": "http",
+      "url": "https://kai-website-builder.pages.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_KAI_AGENT_TOKEN"
+      }
+    }
+  }
+}

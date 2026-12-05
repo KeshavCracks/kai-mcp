@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "kai": {
+      "command": "node",
+      "args": ["/absolute/path/to/kai-mcp/src/index.js"],
+      "env": {
+        "KAI_AGENT_TOKEN": "YOUR_KAI_AGENT_TOKEN",
+        "KAI_MCP_CLIENT_NAME": "my-mcp-client"
+      }
+    }
+  }
+}

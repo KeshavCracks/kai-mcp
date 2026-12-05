@@ -1,0 +1,45 @@
+{
+  "name": "kai-mcp",
+  "version": "1.0.0",
+  "description": "Open-source MCP connector for KAI. Bring your own AI; KAI builds the website.",
+  "type": "module",
+  "bin": {
+    "kai-mcp": "./src/index.js"
+  },
+  "main": "./src/index.js",
+  "exports": "./src/index.js",
+  "files": [
+    "src/",
+    "examples/",
+    "docs/PROTOCOL.md",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node src/index.js",
+    "check": "node src/index.js --check",
+    "test": "node --test test/*.test.js",
+    "pack:check": "npm pack --dry-run"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "kai",
+    "website-builder",
+    "ai-agents",
+    "claude",
+    "cursor"
+  ],
+  "author": "KAI",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  },
+  "devDependencies": {
+    "zod": "^4.6.7"
+  }
+}
