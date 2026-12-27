@@ -9,7 +9,6 @@
  */
 import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { config as loadEnv } from "dotenv";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
@@ -19,12 +18,7 @@ import {
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 
-// Match the documented .env workflow without overriding variables that the
-// user's MCP client or shell already supplied. dotenv is quiet so stdout stays
-// reserved for the MCP stdio protocol.
-loadEnv({ quiet: true });
-
-export const VERSION = "1.0.0";
+export const VERSION = "1.0.1";
 export const DEFAULT_KAI_MCP_URL = "https://kai-website-builder.pages.dev/mcp";
 
 const HELP = `KAI MCP connector v${VERSION}

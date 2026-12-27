@@ -46,12 +46,12 @@ try {
   );
   const version = run(executable, ["--version"], { cwd: app });
   assert.equal(version.status, 0, version.stderr);
-  assert.equal(version.stdout, "1.0.0\n");
+  assert.equal(version.stdout, `${metadata[0].version}\n`);
   assert.equal(version.stderr, "");
 
   const help = run(executable, ["--help"], { cwd: app });
   assert.equal(help.status, 0, help.stderr);
-  assert.match(help.stdout, /KAI MCP connector v1\.0\.0/);
+  assert.match(help.stdout, new RegExp(`KAI MCP connector v${metadata[0].version.replace(/\./g, "\\.")}`));
   assert.match(help.stdout, /KAI_AGENT_TOKEN/);
 
   console.log(`Packed CLI smoke test passed: ${metadata[0].name}@${metadata[0].version}`);

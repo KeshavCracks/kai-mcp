@@ -63,8 +63,10 @@ test("the CLI runs through an npm-style bin symlink", async (t) => {
   assert.equal(result.stderr, "");
 });
 
-test(".env supplies local configuration and rejected tokens are explained", async (t) => {
+test("only an explicit --env-file supplies local configuration and rejected tokens are explained", async (t) => {
+  let requests = 0;
   const server = http.createServer((_request, response) => {
+    requests++;
     response.writeHead(401, { "content-type": "text/plain" }).end("unauthorized");
   });
   server.listen(0, "127.0.0.1");
@@ -82,11 +84,20 @@ test(".env supplies local configuration and rejected tokens are explained", asyn
     "",
   ].join("\n"));
 
-  const result = await run(process.execPath, [BIN, "--check"], {
+  const ignored = await run(process.execPath, [BIN, "--check"], {
+    cwd: directory,
+    env: withoutKaiEnvironment(),
+  });
+  assert.equal(ignored.code, 1);
+  assert.match(ignored.stderr, /KAI_AGENT_TOKEN is required/);
+  assert.equal(requests, 0, "a .env in the working directory must not be loaded implicitly");
+
+  const result = await run(process.execPath, ["--env-file=.env", BIN, "--check"], {
     cwd: directory,
     env: withoutKaiEnvironment(),
   });
   assert.equal(result.code, 1);
+  assert.ok(requests > 0);
   assert.match(result.stderr, /KAI rejected the agent token/);
   assert.doesNotMatch(result.stderr, /KAI_AGENT_TOKEN is required/);
   assert.doesNotMatch(result.stderr, /Could not connect/);

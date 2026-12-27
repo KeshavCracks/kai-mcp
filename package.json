@@ -1,6 +1,6 @@
 {
   "name": "@keshu677/kai-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Open-source MCP connector for KAI. Bring your own AI; KAI builds the website.",
   "type": "module",
   "bin": {
@@ -15,8 +15,7 @@
     "README.md",
     "SECURITY.md",
     "LICENSE",
-    ".env.example",
-    "docs/assets/"
+    ".env.example"
   ],
   "scripts": {
     "start": "node src/index.js",
@@ -40,8 +39,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "1.32.2",
-    "dotenv": "^16.6.1"
+    "@modelcontextprotocol/sdk": "1.32.2"
   },
   "devDependencies": {
     "zod": "^4.6.7"

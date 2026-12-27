@@ -102,7 +102,7 @@ export KAI_AGENT_TOKEN="your-token-from-kai"
 npm run check
 ```
 
-`npm run check` connects to KAI and prints the available tools. It never prints your token. For local development only, you can also copy `.env.example` to `.env`; the connector loads that file from the current working directory without overriding variables already present in the environment. MCP client configuration should use the client's `env` block or secret store.
+`npm run check` connects to KAI and prints the available tools. It never prints your token. For local development only, copy `.env.example` to `.env` and opt in with `node --env-file=.env src/index.js`. The connector never loads `.env` from the current working directory automatically. MCP client configuration should use the client's `env` block or secret store.
 
 See [`examples/`](examples/) for more configurations.
 
@@ -150,6 +150,7 @@ At runtime, an authenticated agent receives public catalog metadata, preview URL
 ## Security model
 
 - The local connector reads `KAI_AGENT_TOKEN` from its environment.
+- It does not auto-load `.env`; use `node --env-file=.env src/index.js` for local development.
 - The token is sent only in the `Authorization` header to the configured KAI MCP endpoint.
 - HTTPS is required, except for localhost development.
 - Credentials embedded in URLs are rejected.
@@ -170,7 +171,7 @@ npm run test:package
 npm audit --audit-level=high
 ```
 
-The integration tests start a local mock KAI MCP server, launch the stdio bridge, verify tool discovery and tool calls, confirm that bearer authentication is forwarded without being logged, exercise an npm-style bin symlink, load a local `.env`, and check the rejected-token message. `npm run test:package` packs and installs the actual npm artifact, then runs its installed command. CI repeats these checks on Node.js 18, 20, and 22.
+The integration tests start a local mock KAI MCP server, launch the stdio bridge, verify tool discovery and tool calls, confirm that bearer authentication is forwarded without being logged, exercise an npm-style bin symlink, verify that a local `.env` is ignored unless `--env-file` is explicit, and check the rejected-token message. `npm run test:package` packs and installs the actual npm artifact, then runs its installed command. CI repeats these checks on Node.js 20 and 22.
 
 ## License
 

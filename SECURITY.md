@@ -22,6 +22,7 @@ Do not open a public issue containing a working token, private project data, or 
 - Revoke and rotate a token immediately if it is exposed.
 - Grant only the scopes and lifetime required for the task.
 - The connector never intentionally writes tokens to disk or stdout.
+- The connector does not auto-load `.env` from the current working directory. Use `node --env-file=.env src/index.js` only when you explicitly trust that file.
 
 ## Network behavior
 
