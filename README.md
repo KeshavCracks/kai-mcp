@@ -161,7 +161,7 @@ Read [SECURITY.md](SECURITY.md) before reporting a vulnerability or deploying a 
 
 ## Development
 
-Requirements: Node.js 18.17 or newer.
+Requirements: Node.js 20 or newer.
 
 ```bash
 npm install
