@@ -1,18 +1,24 @@
-# KAI Website Builder MCP
+<p align="center">
+  <img src="https://raw.githubusercontent.com/KeshavCracks/kai-mcp/main/docs/assets/mcp-title.jpg" alt="KAI MCP — your agent can build here now" width="100%" />
+</p>
+
+# KAI MCP
 
 ### Your AI writes it. KAI builds it.
 
-Connect Claude, Cursor, ChatGPT, or any MCP-compatible agent to KAI. Your agent chooses a design architecture, writes the content, and calls KAI to produce a real, hosted website — without KAI running another AI model behind the scenes.
+Connect Claude, Cursor, or another MCP-compatible agent to KAI. Your agent chooses a design architecture, writes the content, and calls KAI to produce a real, hosted website — without KAI running another AI model behind the scenes.
+
+Direct HTTP connections require an MCP client that can send the `Authorization` header shown below. This repository does not implement an OAuth flow for clients that only support OAuth or unauthenticated connectors.
 
 <p align="center">
-  <a href="https://gofile.io/d/8XlnT0tW">
-    <img src="docs/assets/KAI_Trailer_v6_full.gif" alt="Watch the full 53.7-second KAI Website Builder MCP trailer" width="100%" />
+  <a href="https://github.com/KeshavCracks/kai-mcp/releases/download/v1.0.0/KAI_Trailer_v6.mp4">
+    <img src="https://raw.githubusercontent.com/KeshavCracks/kai-mcp/main/docs/assets/kai-mcp-trailer.gif" alt="Watch the KAI MCP trailer" width="100%" />
   </a>
 </p>
 
 <p align="center">
-  <strong><a href="https://gofile.io/d/8XlnT0tW">▶ Watch the full trailer in 1080p with sound</a></strong><br />
-  <sub>The complete 53.7-second film plays above. Click for the 1080p version with the licensed soundtrack.</sub>
+  <strong><a href="https://github.com/KeshavCracks/kai-mcp/releases/download/v1.0.0/KAI_Trailer_v6.mp4">▶ Watch the full 53.7-second trailer</a></strong><br />
+  <sub>Real KAI interface. Real external-agent tool calls. A real website built through MCP.</sub>
 </p>
 
 ## What is open source here?
@@ -69,24 +75,14 @@ Do not commit a real token to a shared configuration file.
 
 ### 2B. Or use the local stdio bridge
 
-From this repository:
-
-```bash
-npm install
-export KAI_AGENT_TOKEN="your-token-from-kai"
-npm run check
-```
-
-`npm run check` connects to KAI and prints the available tools. It never prints your token.
-
-Then point your MCP client at the local connector:
+For clients that support stdio MCP servers, run the published scoped package through `npx`:
 
 ```json
 {
   "mcpServers": {
     "kai": {
-      "command": "node",
-      "args": ["/absolute/path/to/kai-mcp/src/index.js"],
+      "command": "npx",
+      "args": ["-y", "@kai-website-builder/kai-mcp"],
       "env": {
         "KAI_AGENT_TOKEN": "your-token-from-kai",
         "KAI_MCP_CLIENT_NAME": "claude-desktop"
@@ -95,6 +91,18 @@ Then point your MCP client at the local connector:
   }
 }
 ```
+
+The npm package is scoped because the unscoped `kai-mcp` name belongs to an unrelated project. Do not run `npx kai-mcp`.
+
+To work from this repository instead:
+
+```bash
+npm install
+export KAI_AGENT_TOKEN="your-token-from-kai"
+npm run check
+```
+
+`npm run check` connects to KAI and prints the available tools. It never prints your token. For local development only, you can also copy `.env.example` to `.env`; the connector loads that file from the current working directory without overriding variables already present in the environment. MCP client configuration should use the client's `env` block or secret store.
 
 See [`examples/`](examples/) for more configurations.
 
@@ -123,6 +131,16 @@ Your agent should call KAI's tools in this order:
 
 All agent tools run in **external-agent mode** with `inference: "none"`. Your AI does the reasoning. KAI validates, compiles, hosts, and exports the result.
 
+## Example output
+
+[Skyline Residences](https://kai-website-builder.pages.dev/sites/_template_kai-ds-skyline-estate-8c373b/) is a live example of the kind of complete, responsive website KAI can produce.
+
+## Current product boundaries
+
+- MCP does not yet expose a delete or unpublish tool. Those operations must not be inferred from the create/update/export tools.
+- Export links are owner-bound, signed, and expire after 15 minutes.
+- This connector repository does not define hosted-service pricing, usage quotas, project-retention periods, or content policies. Confirm those product terms in KAI before relying on long-term hosting.
+
 ## Does this expose KAI's template source?
 
 **No.** This repository contains no template HTML, CSS, JavaScript, blueprint files, compiler code, or private catalog data.
@@ -148,10 +166,11 @@ Requirements: Node.js 18.17 or newer.
 ```bash
 npm install
 npm test
-npm pack --dry-run
+npm run test:package
+npm audit --audit-level=high
 ```
 
-The integration tests start a local mock KAI MCP server, launch the stdio bridge, verify tool discovery and tool calls, and confirm that bearer authentication is forwarded without being logged.
+The integration tests start a local mock KAI MCP server, launch the stdio bridge, verify tool discovery and tool calls, confirm that bearer authentication is forwarded without being logged, exercise an npm-style bin symlink, load a local `.env`, and check the rejected-token message. `npm run test:package` packs and installs the actual npm artifact, then runs its installed command. CI repeats these checks on Node.js 18, 20, and 22.
 
 ## License
 
@@ -164,5 +183,5 @@ KAI's name, logos, product captures, and trailer media are brand assets, not MIT
 <p align="center">
   <strong>Ideas in. Websites out.</strong><br />
   <a href="https://kai-website-builder.pages.dev/">Open KAI</a> ·
-  <a href="https://gofile.io/d/8XlnT0tW">Watch the trailer</a>
+  <a href="https://github.com/KeshavCracks/kai-mcp/releases/download/v1.0.0/KAI_Trailer_v6.mp4">Watch the trailer</a>
 </p>

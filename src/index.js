@@ -7,7 +7,9 @@
  * Your MCP client starts this process locally; it forwards tool calls to
  * KAI's hosted MCP endpoint with your personal bearer token.
  */
+import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { config as loadEnv } from "dotenv";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
@@ -16,6 +18,11 @@ import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
+
+// Match the documented .env workflow without overriding variables that the
+// user's MCP client or shell already supplied. dotenv is quiet so stdout stays
+// reserved for the MCP stdio protocol.
+loadEnv({ quiet: true });
 
 export const VERSION = "1.0.0";
 export const DEFAULT_KAI_MCP_URL = "https://kai-website-builder.pages.dev/mcp";
@@ -78,6 +85,38 @@ function requestOptions(extra) {
   };
 }
 
+export function isAuthenticationError(error) {
+  const statusCandidates = [
+    error?.code,
+    error?.status,
+    error?.statusCode,
+    error?.response?.status,
+  ];
+  if (statusCandidates.some((value) => Number(value) === 401 || Number(value) === 403)) {
+    return true;
+  }
+
+  const messages = [
+    error instanceof Error ? error.message : "",
+    error?.cause instanceof Error ? error.cause.message : "",
+    typeof error === "string" ? error : "",
+  ];
+  return messages.some((message) =>
+    /401|403|unauthori[sz]ed|forbidden/i.test(message)
+  );
+}
+
+export function isDirectInvocation(entryPath = process.argv[1], moduleUrl = import.meta.url) {
+  if (!entryPath) return false;
+  try {
+    // npm installs the bin as a symlink. Node resolves the entry module to its
+    // real path, so compare real paths rather than the symlink pathname.
+    return moduleUrl === pathToFileURL(realpathSync(entryPath)).href;
+  } catch {
+    return false;
+  }
+}
+
 export async function connectRemote({
   token,
   endpoint = DEFAULT_KAI_MCP_URL,
@@ -106,11 +145,17 @@ export async function connectRemote({
     return client;
   } catch (error) {
     await client.close().catch(() => {});
-    const message = error instanceof Error ? error.message : "connection failed";
-    if (/401|403|unauthori[sz]ed|forbidden/i.test(message)) {
-      throw new Error("KAI rejected the agent token. Check its scopes and expiry in KAI → Connect agent.");
+    if (isAuthenticationError(error)) {
+      throw new Error("KAI rejected the agent token. Check its scopes and expiry in KAI → Connect agent.", {
+        cause: error,
+      });
     }
-    throw new Error(`Could not connect to KAI MCP at ${url.origin}${url.pathname}: ${message}`);
+    const message = error instanceof Error
+      ? error.message
+      : String(error?.message || "connection failed");
+    throw new Error(`Could not connect to KAI MCP at ${url.origin}${url.pathname}: ${message}`, {
+      cause: error,
+    });
   }
 }
 
@@ -197,8 +242,6 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
   }
 }
 
-const isDirectRun = process.argv[1] &&
-  import.meta.url === pathToFileURL(process.argv[1]).href;
-if (isDirectRun) {
+if (isDirectInvocation()) {
   process.exitCode = await main();
 }

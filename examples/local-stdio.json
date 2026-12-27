@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "kai": {
-      "command": "node",
-      "args": ["/absolute/path/to/kai-mcp/src/index.js"],
+      "command": "npx",
+      "args": ["-y", "@kai-website-builder/kai-mcp"],
       "env": {
         "KAI_AGENT_TOKEN": "YOUR_KAI_AGENT_TOKEN",
         "KAI_MCP_CLIENT_NAME": "my-mcp-client"

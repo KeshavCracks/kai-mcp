@@ -14,7 +14,8 @@ Thanks for improving the KAI MCP connector.
 ```bash
 npm install
 npm test
-npm pack --dry-run
+npm run test:package
+npm audit --audit-level=high
 ```
 
 Please include a test for any transport, authentication, or tool-forwarding change.

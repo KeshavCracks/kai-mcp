@@ -1,5 +1,5 @@
 {
-  "name": "kai-mcp",
+  "name": "@kai-website-builder/kai-mcp",
   "version": "1.0.0",
   "description": "Open-source MCP connector for KAI. Bring your own AI; KAI builds the website.",
   "type": "module",
@@ -14,13 +14,15 @@
     "docs/PROTOCOL.md",
     "README.md",
     "SECURITY.md",
-    "LICENSE"
+    "LICENSE",
+    ".env.example"
   ],
   "scripts": {
     "start": "node src/index.js",
     "check": "node src/index.js --check",
     "test": "node --test test/*.test.js",
-    "pack:check": "npm pack --dry-run"
+    "pack:check": "npm pack --dry-run",
+    "test:package": "node scripts/test-packed-cli.mjs"
   },
   "keywords": [
     "mcp",
@@ -37,9 +39,21 @@
     "node": ">=18.17"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "1.32.2"
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "dotenv": "^16.6.1"
   },
   "devDependencies": {
     "zod": "^4.6.7"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KeshavCracks/kai-mcp.git"
+  },
+  "homepage": "https://github.com/KeshavCracks/kai-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/KeshavCracks/kai-mcp/issues"
   }
 }
