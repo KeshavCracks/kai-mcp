@@ -15,7 +15,8 @@
     "README.md",
     "SECURITY.md",
     "LICENSE",
-    ".env.example"
+    ".env.example",
+    "docs/assets/"
   ],
   "scripts": {
     "start": "node src/index.js",
