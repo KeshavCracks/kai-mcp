@@ -82,7 +82,7 @@ For clients that support stdio MCP servers, run the published scoped package thr
   "mcpServers": {
     "kai": {
       "command": "npx",
-      "args": ["-y", "@kai-website-builder/kai-mcp"],
+      "args": ["-y", "@keshu677/kai-mcp"],
       "env": {
         "KAI_AGENT_TOKEN": "your-token-from-kai",
         "KAI_MCP_CLIENT_NAME": "claude-desktop"

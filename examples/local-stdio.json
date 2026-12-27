@@ -2,7 +2,7 @@
   "mcpServers": {
     "kai": {
       "command": "npx",
-      "args": ["-y", "@kai-website-builder/kai-mcp"],
+      "args": ["-y", "@keshu677/kai-mcp"],
       "env": {
         "KAI_AGENT_TOKEN": "YOUR_KAI_AGENT_TOKEN",
         "KAI_MCP_CLIENT_NAME": "my-mcp-client"

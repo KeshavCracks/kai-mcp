@@ -1,10 +1,10 @@
 {
-  "name": "@kai-website-builder/kai-mcp",
+  "name": "@keshu677/kai-mcp",
   "version": "1.0.0",
   "description": "Open-source MCP connector for KAI. Bring your own AI; KAI builds the website.",
   "type": "module",
   "bin": {
-    "kai-mcp": "./src/index.js"
+    "kai-mcp": "src/index.js"
   },
   "main": "./src/index.js",
   "exports": "./src/index.js",
